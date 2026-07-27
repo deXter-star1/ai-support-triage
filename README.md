@@ -122,3 +122,23 @@ what changed the behavior, with the code check acting as a backstop.
     llm.py         Groq client wrapper with retry/backoff
     evaluate.py    eval runner
     eval_set.json  50 labeled tickets
+
+## Running it
+
+Requires Python 3.11+ and a Groq API key (free tier at console.groq.com).
+
+    git clone https://github.com/deXter-star1/ai-support-triage.git
+    cd ai-support-triage
+    python3 -m venv venv && source venv/bin/activate
+    pip install groq chromadb
+
+    echo "GROQ_API_KEY=your_key_here" > .env
+
+    python graph.py        # run one ticket through the system
+    python evaluate.py     # run the full 50-ticket evaluation
+
+The knowledge base is the markdown files in docs/. ChromaDB embeds them on first
+run and caches to chroma_db/; delete that folder to re-index after editing docs.
+
+Note: the full evaluation uses roughly 200k tokens, which is the entire Groq free
+tier daily allowance.
