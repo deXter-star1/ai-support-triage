@@ -1,10 +1,16 @@
 """
 Test the real Classifier node against several very different tickets.
+
+The point: watch the SAME node produce different, sensible labels depending on
+the ticket. If the labels shift correctly across these five cases, your first
+agent works.
+
     python test_classifier.py
 """
 
 from nodes.classifier import classify
 
+# Five deliberately different tickets, chosen to exercise different labels.
 TEST_TICKETS = [
     "I was charged twice for my subscription this month. Please refund the duplicate.",
     "How do I change my email address on my account?",

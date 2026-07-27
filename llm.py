@@ -1,70 +1,95 @@
 """
-The one primitive everything else is built on.
+The one primitive everything else is built on. call_llm() + extract_json().
 
-Every agent node in this system is, underneath, a single call to call_llm().
-If you understand this file, you understand the mechanical core of the project.
+SYNCHRONOUS. PROVIDER: Groq (OpenAI dialect), sealed here.
 
-We use SYNCHRONOUS code on purpose -- easier to read and debug, and this system
-does not need concurrency yet.
-
-PROVIDER NOTE: we use Groq, which speaks the OpenAI-compatible dialect. That
-shape differs from Anthropic's in two ways, both sealed inside call_llm():
-  1. the system prompt goes INSIDE the messages list as a "system" role
-  2. the reply text lives at response.choices[0].message.content
-Swapping providers touches this file and config.py, and nothing else.
+Two kinds of resilience live here, both learned from real failures:
+  1. RATE LIMITS  -- free tiers cap tokens/minute; on a 429 we wait and retry
+                     (exponential backoff) instead of crashing.
+  2. BAD JSON     -- models occasionally return slightly-malformed JSON. The
+                     node layer handles that by retrying the call; this file
+                     just makes the failure a clean, catchable error.
 """
 
 import json
 import re
+import time
 
-from groq import Groq
+from groq import Groq, RateLimitError
 
 import config
 
 client = Groq(api_key=config.GROQ_API_KEY)
 
+MAX_RETRIES = 6
+BASE_WAIT = 2.0
+
 
 def call_llm(system_prompt: str, user_message: str, model: str) -> str:
-    """Send one message to the model, return the raw text of the reply."""
-    response = client.chat.completions.create(
-        model=model,
-        max_tokens=config.MAX_TOKENS,
-        messages=[
-            {"role": "system", "content": system_prompt},
-            {"role": "user", "content": user_message},
-        ],
-    )
-    return response.choices[0].message.content
+    """Send one message; retry with backoff on rate limits."""
+    wait = BASE_WAIT
+    for attempt in range(1, MAX_RETRIES + 1):
+        try:
+            response = client.chat.completions.create(
+                model=model,
+                max_tokens=config.MAX_TOKENS,
+                messages=[
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": user_message},
+                ],
+            )
+            return response.choices[0].message.content
+        except RateLimitError:
+            if attempt == MAX_RETRIES:
+                raise
+            print(f"    [rate limit hit -- waiting {wait:.0f}s, retry {attempt}/{MAX_RETRIES-1}]")
+            time.sleep(wait)
+            wait *= 2
 
 
 def extract_json(text: str) -> dict:
     """
-    Turn the model's text reply into a Python dict.
-
-    LLMs sometimes wrap JSON in prose or ```json fences -- and sometimes return
-    something that isn't JSON at all (an empty string, a refusal, a hiccup).
-    This function digs out the JSON if it's there, and raises a CLEAR error if it
-    genuinely isn't -- so callers can handle that case instead of getting a
-    cryptic crash deep inside json.loads.
+    Turn a model reply into a dict. Raises ValueError (a clean, catchable error)
+    if the reply is empty OR contains no parseable JSON. Callers can catch this
+    and retry, rather than crashing on one bad generation.
     """
     if text is None or text.strip() == "":
         raise ValueError("The model returned an empty response (no JSON to parse).")
 
-    # 1. Prefer JSON inside a ```json ... ``` fence.
     fenced = re.search(r"```(?:json)?\s*(\{.*?\})\s*```", text, re.DOTALL)
     if fenced:
         candidate = fenced.group(1)
     else:
-        # 2. Otherwise grab the first {...} block.
         brace = re.search(r"\{.*\}", text, re.DOTALL)
         candidate = brace.group(0) if brace else None
 
     if candidate is None:
-        # 3. No JSON found at all -- fail with a message that shows what we got.
         preview = text[:200].replace("\n", " ")
-        raise ValueError(
-            f"No JSON object found in the model's reply. "
-            f"The model said (first 200 chars): {preview!r}"
-        )
+        raise ValueError(f"No JSON object found. Model said: {preview!r}")
 
-    return json.loads(candidate)
+    try:
+        return json.loads(candidate)
+    except json.JSONDecodeError as e:
+        # Malformed-but-present JSON -> raise a clean error the caller can retry on.
+        preview = candidate[:200].replace("\n", " ")
+        raise ValueError(f"Malformed JSON in reply ({e}). Got: {preview!r}")
+
+
+def call_llm_json(system_prompt: str, user_message: str, model: str, retries: int = 2) -> dict:
+    """
+    Call the model AND parse JSON, retrying the whole call if the JSON comes back
+    malformed. A fresh generation almost always parses cleanly. This is what nodes
+    that need structured output should use.
+    """
+    last_err = None
+    for attempt in range(retries + 1):
+        raw = call_llm(system_prompt, user_message, model)
+        try:
+            return extract_json(raw)
+        except ValueError as e:
+            last_err = e
+            if attempt < retries:
+                print(f"    [bad JSON -- regenerating, attempt {attempt + 1}/{retries}]")
+                time.sleep(0.5)
+    # Exhausted retries.
+    raise last_err

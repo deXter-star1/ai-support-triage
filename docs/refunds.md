@@ -8,3 +8,5 @@ contact support to speed up the review.
 Refunds for cancellations are prorated. If you cancel mid-cycle, you are refunded
 for the unused portion of the current billing period. Refunds are issued to the
 original payment method and take 5 to 10 business days to appear.
+
+We do not offer refunds for add-on purchases once they have been activated.

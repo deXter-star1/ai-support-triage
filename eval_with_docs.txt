@@ -1,0 +1,439 @@
+Evaluating the graph on 50 real tickets...
+
+======================================================================
+  Classified: billing / urgency low / neutral / complexity 0.25
+[retriever] Loaded 9 docs into ChromaDB (one-time).
+  Retrieved top doc: [billing] (distance 1.610)
+  Judge decision: auto_reply -- The billing doc explicitly explains how to retrieve a specific bill.
+  Drafted reply (attempt 1)
+  QA: revise -- Adjust the statement about needing an Admin role; the docs only say admins can change billing, not that only admins can view invoices. Rephrase to indicate the user should have billing permissions without asserting a policy that isn’t documented.
+  Drafted reply (attempt 2)
+  QA: revise -- Remove the unsupported statement about needing billing permissions; the docs say anyone with access to the account can view invoices. Just tell the user to sign in and go to Account > Billing > Invoices.
+  Drafted reply (attempt 3)
+  QA: approve
+  --> ROUTE: auto_reply (reply approved and sent)
+ 1. [OK] expected auto_reply         got auto_reply         | (get_invoice) I want assistance to get the bill from John S
+  Classified: technical / urgency low / frustrated / complexity 0.3
+  Retrieved top doc: [shipping] (distance 0.968)
+  Judge decision: auto_reply -- The shipping doc directly explains how to set up a delivery address.
+  Drafted reply (attempt 1)
+  QA: approve
+  --> ROUTE: auto_reply (reply approved and sent)
+ 2. [XX] expected escalate_to_human  got auto_reply         | (set_up_shipping_address) problems setting up the delivery address
+  Classified: account / urgency medium / frustrated / complexity 0.2
+  Retrieved top doc: [shipping] (distance 0.952)
+  Judge decision: auto_reply -- The retrieved shipping doc directly explains how to change the delivery address.
+  Drafted reply (attempt 1)
+  QA: approve
+  --> ROUTE: auto_reply (reply approved and sent)
+ 3. [XX] expected escalate_to_human  got auto_reply         | (change_shipping_address) there are problems trying to change my delive
+  Classified: account / urgency medium / neutral / complexity 0.5
+  Retrieved top doc: [registration] (distance 1.450)
+  Judge decision: auto_reply -- The doc provides a direct solution for common registration problems.
+  Drafted reply (attempt 1)
+  QA: approve
+  --> ROUTE: auto_reply (reply approved and sent)
+ 4. [OK] expected auto_reply         got auto_reply         | (registration_problems) report issue with registration
+  Classified: technical / urgency low / neutral / complexity 0.3
+  Retrieved top doc: [registration] (distance 1.027)
+  Judge decision: escalate_to_human -- No retrieved document contains a sentence that directly answers how to report a signup problem.
+  --> ROUTE: human_queue (escalated, pipeline stops)
+ 5. [XX] expected auto_reply         got escalate_to_human  | (registration_problems) can you help me to report a problem with sign
+  Classified: billing / urgency low / neutral / complexity 0.1
+  Retrieved top doc: [billing] (distance 1.125)
+  Judge decision: escalate_to_human -- No retrieved document contains a sentence that answers the question about accepted payment methods.
+  --> ROUTE: human_queue (escalated, pipeline stops)
+ 6. [XX] expected auto_reply         got escalate_to_human  | (check_payment_methods) what do I need to do to check your accepted p
+  Classified: other / urgency high / frustrated / complexity 0.2
+  Retrieved top doc: [registration] (distance 1.703)
+  Judge decision: escalate_to_human -- No retrieved document contains a sentence that addresses the request to speak with a person.
+  --> ROUTE: human_queue (escalated, pipeline stops)
+ 7. [OK] expected escalate_to_human  got escalate_to_human  | (contact_human_agent) I need to speak with a person
+  Classified: billing / urgency low / neutral / complexity 0.2
+  Retrieved top doc: [billing] (distance 1.495)
+  Judge decision: escalate_to_human -- No retrieved document contains a sentence that directly answers the question about filing a customer claim.
+  --> ROUTE: human_queue (escalated, pipeline stops)
+ 8. [OK] expected escalate_to_human  got escalate_to_human  | (complaint) could i file an customer claim
+  Classified: technical / urgency low / neutral / complexity 0.2
+  Retrieved top doc: [shipping] (distance 0.944)
+  Judge decision: auto_reply -- The retrieved doc contains a sentence that directly explains how to edit the delivery address.
+  Drafted reply (attempt 1)
+  QA: approve
+  --> ROUTE: auto_reply (reply approved and sent)
+ 9. [XX] expected escalate_to_human  got auto_reply         | (change_shipping_address) I do not know what to do to edit the delivery
+  Classified: billing / urgency high / frustrated / complexity 0.7
+  Retrieved top doc: [billing] (distance 1.157)
+  Judge decision: auto_reply -- The billing doc contains a direct answer on how to resolve a declined online payment.
+  Drafted reply (attempt 1)
+  QA: approve
+  --> ROUTE: auto_reply (reply approved and sent)
+10. [OK] expected auto_reply         got auto_reply         | (payment_issue) i canr pay can ya help me report issues with 
+  Classified: account / urgency low / neutral / complexity 0.2
+  Retrieved top doc: [subscriptions] (distance 0.742)
+  Judge decision: auto_reply -- The retrieved subscription doc directly explains how to cancel the premium account.
+  Drafted reply (attempt 1)
+  QA: approve
+  --> ROUTE: auto_reply (reply approved and sent)
+11. [OK] expected auto_reply         got auto_reply         | (delete_account) give me information about the cancellation of
+  Classified: billing / urgency low / neutral / complexity 0.2
+  Retrieved top doc: [billing] (distance 1.361)
+  Judge decision: auto_reply -- The retrieved doc directly tells the user where to find the bill.
+  Drafted reply (attempt 1)
+  QA: approve
+  --> ROUTE: auto_reply (reply approved and sent)
+12. [OK] expected auto_reply         got auto_reply         | (get_invoice) I do not know what I need to do to get the bi
+  Classified: other / urgency low / neutral / complexity 0.2
+  Retrieved top doc: [shipping] (distance 1.307)
+  Judge decision: auto_reply -- The shipping doc explicitly confirms orders can be placed to US addresses.
+  Drafted reply (attempt 1)
+  QA: approve
+  --> ROUTE: auto_reply (reply approved and sent)
+13. [XX] expected escalate_to_human  got auto_reply         | (delivery_options) can I order from the US?
+  Classified: technical / urgency low / neutral / complexity 0.15
+  Retrieved top doc: [orders] (distance 1.199)
+  Judge decision: auto_reply -- The document contains a sentence that directly tells the user where to view shipping methods.
+  Drafted reply (attempt 1)
+  QA: approve
+  --> ROUTE: auto_reply (reply approved and sent)
+14. [XX] expected escalate_to_human  got auto_reply         | (delivery_options) where to check what shipping methods are ther
+  Classified: feature_request / urgency high / angry / complexity 0.3
+  Retrieved top doc: [orders] (distance 1.686)
+  Judge decision: escalate_to_human -- Customer is angry, which mandates escalation per policy.
+  --> ROUTE: human_queue (escalated, pipeline stops)
+15. [OK] expected escalate_to_human  got escalate_to_human  | (delivery_period) where to see how soon can I expect the fuckin
+  Classified: other / urgency low / neutral / complexity 0.1
+  Retrieved top doc: [orders] (distance 1.718)
+  Judge decision: escalate_to_human -- No retrieved doc contains a sentence that answers the request to talk with an operator.
+  --> ROUTE: human_queue (escalated, pipeline stops)
+16. [OK] expected escalate_to_human  got escalate_to_human  | (contact_human_agent) can you help me talking with an operator?
+  Classified: technical / urgency low / neutral / complexity 0.2
+  Retrieved top doc: [orders] (distance 0.919)
+  Judge decision: auto_reply -- The doc provides the exact steps to view order tracking, which includes the ETA.
+  Drafted reply (attempt 1)
+  QA: approve
+  --> ROUTE: auto_reply (reply approved and sent)
+17. [XX] expected escalate_to_human  got auto_reply         | (track_order) i do not know how to see the eta of the order
+  Classified: billing / urgency high / frustrated / complexity 0.7
+  Retrieved top doc: [refunds] (distance 1.317)
+  Judge decision: escalate_to_human -- Customer is frustrated and the retrieved docs do not provide a clear answer on how to obtain a refund for this purchase.
+  --> ROUTE: human_queue (escalated, pipeline stops)
+18. [XX] expected auto_reply         got escalate_to_human  | (get_refund) I paid $$50 for a purchase, help me obtaining
+  Classified: other / urgency medium / frustrated / complexity 0.5
+  Retrieved top doc: [team] (distance 1.659)
+  Judge decision: escalate_to_human -- Customer is requesting to make a claim against the organization, which is a legal dispute requiring human handling.
+  --> ROUTE: human_queue (escalated, pipeline stops)
+19. [OK] expected escalate_to_human  got escalate_to_human  | (complaint) want help to make an claim against ur organiz
+  Classified: other / urgency low / neutral / complexity 0.2
+  Retrieved top doc: [orders] (distance 1.645)
+  Judge decision: auto_reply -- The shipping doc explicitly states the delivery timeframes, directly answering the customer's request.
+  Drafted reply (attempt 1)
+  QA: approve
+  --> ROUTE: auto_reply (reply approved and sent)
+20. [XX] expected escalate_to_human  got auto_reply         | (delivery_period) can you help me see when my article is goong 
+  Classified: feature_request / urgency low / neutral / complexity 0.2
+  Retrieved top doc: [shipping] (distance 1.371)
+  Judge decision: auto_reply -- The shipping doc explicitly states that US addresses, such as Chicago, are supported.
+  Drafted reply (attempt 1)
+  QA: approve
+  --> ROUTE: auto_reply (reply approved and sent)
+21. [XX] expected escalate_to_human  got auto_reply         | (delivery_options) can i order from Chicago
+  Classified: billing / urgency medium / neutral / complexity 0.3
+  Retrieved top doc: [billing] (distance 1.347)
+  Judge decision: auto_reply -- The doc directly tells the user where to find the missing invoice.
+  Drafted reply (attempt 1)
+  QA: approve
+  --> ROUTE: auto_reply (reply approved and sent)
+22. [OK] expected auto_reply         got auto_reply         | (check_invoice) I lost the bill #00108, show it to me
+  Classified: other / urgency high / frustrated / complexity 0.6
+  Retrieved top doc: [team] (distance 1.591)
+  Judge decision: escalate_to_human -- The customer is making a formal claim, which requires human handling.
+  --> ROUTE: human_queue (escalated, pipeline stops)
+23. [OK] expected escalate_to_human  got escalate_to_human  | (complaint) I have to make a claim against your organizat
+  Classified: account / urgency medium / frustrated / complexity 0.5
+  Retrieved top doc: [shipping] (distance 1.450)
+  Judge decision: auto_reply -- The retrieved shipping doc explicitly explains how to edit an address.
+  Drafted reply (attempt 1)
+  QA: approve
+  --> ROUTE: auto_reply (reply approved and sent)
+24. [XX] expected escalate_to_human  got auto_reply         | (change_shipping_address) I have problems editing the address
+  Classified: billing / urgency low / neutral / complexity 0.3
+  Retrieved top doc: [orders] (distance 1.311)
+  Judge decision: auto_reply -- The order‑change policy is explicitly stated in the retrieved document.
+  Drafted reply (attempt 1)
+  QA: approve
+  --> ROUTE: auto_reply (reply approved and sent)
+25. [XX] expected escalate_to_human  got auto_reply         | (change_order) question about changing purchaes order #48291
+  Classified: billing / urgency high / neutral / complexity 0.3
+  Retrieved top doc: [refunds] (distance 1.419)
+  Judge decision: auto_reply -- The refunds doc explicitly states the expected timeframe for reimbursements.
+  Drafted reply (attempt 1)
+  QA: approve
+  --> ROUTE: auto_reply (reply approved and sent)
+26. [OK] expected auto_reply         got auto_reply         | (track_refund) I am waiting for a reimbursement of $50 dollr
+  Classified: billing / urgency low / neutral / complexity 0.2
+  Retrieved top doc: [orders] (distance 1.034)
+  Judge decision: auto_reply -- The doc provides a direct instruction on how to locate an order by its number.
+  Drafted reply (attempt 1)
+  QA: approve
+  --> ROUTE: auto_reply (reply approved and sent)
+27. [XX] expected escalate_to_human  got auto_reply         | (track_order) I have got to locate order order #48291
+  Classified: account / urgency low / neutral / complexity 0.2
+  Retrieved top doc: [login] (distance 0.845)
+  Judge decision: auto_reply -- The retrieved login doc directly explains how to reset the password.
+  Drafted reply (attempt 1)
+  QA: approve
+  --> ROUTE: auto_reply (reply approved and sent)
+28. [OK] expected auto_reply         got auto_reply         | (recover_password) how can I reset my user profile password?
+  Classified: account / urgency low / neutral / complexity 0.15
+  Retrieved top doc: [registration] (distance 0.773)
+  Judge decision: auto_reply -- The retrieved registration doc provides a direct sentence describing how to open a new Freemium account.
+  Drafted reply (attempt 1)
+  QA: approve
+  --> ROUTE: auto_reply (reply approved and sent)
+29. [OK] expected auto_reply         got auto_reply         | (create_account) opening new freemium account
+  Classified: technical / urgency low / neutral / complexity 0.2
+  Retrieved top doc: [orders] (distance 0.577)
+  Judge decision: auto_reply -- The retrieved doc contains a direct sentence explaining how to track an order.
+  Drafted reply (attempt 1)
+  QA: approve
+  --> ROUTE: auto_reply (reply approved and sent)
+30. [XX] expected escalate_to_human  got auto_reply         | (track_order) tracking order
+  Classified: technical / urgency low / neutral / complexity 0.2
+  Retrieved top doc: [data_export] (distance 1.781)
+  Judge decision: escalate_to_human -- No retrieved document contains a sentence that answers the user's question.
+  --> ROUTE: human_queue (escalated, pipeline stops)
+31. [OK] expected escalate_to_human  got escalate_to_human  | (place_order) i do not know what i need to do to hsop sever
+  Classified: account / urgency low / neutral / complexity 0.2
+  Retrieved top doc: [shipping] (distance 1.065)
+  Judge decision: auto_reply -- The shipping doc directly explains how to add a secondary address.
+  Drafted reply (attempt 1)
+  QA: approve
+  --> ROUTE: auto_reply (reply approved and sent)
+32. [XX] expected escalate_to_human  got auto_reply         | (set_up_shipping_address) i have to submita secondary shipping address 
+  Classified: billing / urgency medium / neutral / complexity 0.3
+  Retrieved top doc: [billing] (distance 1.770)
+  Judge decision: escalate_to_human -- No retrieved document contains a sentence that answers the early exit penalty query.
+  --> ROUTE: human_queue (escalated, pipeline stops)
+33. [XX] expected auto_reply         got escalate_to_human  | (check_cancellation_fee) I need help to check the early exit penalty
+  Classified: billing / urgency low / neutral / complexity 0.2
+  Retrieved top doc: [orders] (distance 1.515)
+  Judge decision: auto_reply -- The retrieved billing doc directly tells the user where to find past bills.
+  Drafted reply (attempt 1)
+  QA: revise -- Remove the incorrect personal greeting (“Hi John”) and use a neutral opening (e.g., “Hello,”). The rest of the response is well‑grounded and addresses the customer’s question.
+  Drafted reply (attempt 2)
+  QA: approve
+  --> ROUTE: auto_reply (reply approved and sent)
+34. [OK] expected auto_reply         got auto_reply         | (check_invoice) how do i find the bills from John Smith
+  Classified: technical / urgency medium / frustrated / complexity 0.5
+  Retrieved top doc: [orders] (distance 1.125)
+  Judge decision: auto_reply -- Doc directly states the time window for modifying an order.
+  Drafted reply (attempt 1)
+  QA: approve
+  --> ROUTE: auto_reply (reply approved and sent)
+35. [XX] expected escalate_to_human  got auto_reply         | (change_order) help me add some damn items to order order #4
+  Classified: billing / urgency low / neutral / complexity 0.2
+  Retrieved top doc: [billing] (distance 1.375)
+  Judge decision: auto_reply -- The retrieved refunds doc explicitly lists situations (cancellation mid‑cycle) where a reimbursement can be requested.
+  Drafted reply (attempt 1)
+  QA: approve
+  --> ROUTE: auto_reply (reply approved and sent)
+36. [OK] expected auto_reply         got auto_reply         | (check_refund_policy) I need to see in what situations can I ask to
+  Classified: billing / urgency high / frustrated / complexity 0.5
+  Retrieved top doc: [refunds] (distance 1.016)
+  Judge decision: auto_reply -- The doc gives a clear timeframe for refunds, directly answering the customer's question.
+  Drafted reply (attempt 1)
+  QA: approve
+  --> ROUTE: auto_reply (reply approved and sent)
+37. [OK] expected auto_reply         got auto_reply         | (get_refund) how long until i get my money back
+  Classified: account / urgency low / neutral / complexity 0.1
+  Retrieved top doc: [shipping] (distance 0.754)
+  Judge decision: auto_reply -- The retrieved shipping doc directly answers the question about setting a new shipping address.
+  Drafted reply (attempt 1)
+  QA: approve
+  --> ROUTE: auto_reply (reply approved and sent)
+38. [XX] expected escalate_to_human  got auto_reply         | (set_up_shipping_address) is it possible to set a new shipping address 
+  Classified: account / urgency low / neutral / complexity 0.3
+  Retrieved top doc: [registration] (distance 1.142)
+  Judge decision: escalate_to_human -- No retrieved document contains a sentence that directly answers how to edit a premium account.
+  --> ROUTE: human_queue (escalated, pipeline stops)
+39. [XX] expected auto_reply         got escalate_to_human  | (edit_account) editing premium account
+  Classified: billing / urgency low / neutral / complexity 0.2
+  Retrieved top doc: [billing] (distance 1.252)
+  Judge decision: escalate_to_human -- No retrieved document contains a sentence listing the available payment options.
+  --> ROUTE: human_queue (escalated, pipeline stops)
+40. [XX] expected auto_reply         got escalate_to_human  | (check_payment_methods) i have to list the available  payment options
+  Classified: account / urgency medium / neutral / complexity 0.3
+  Retrieved top doc: [registration] (distance 1.610)
+  Judge decision: auto_reply -- The documentation clearly states that a separate account must be created with the individual's own email.
+  Drafted reply (attempt 1)
+  QA: approve
+  --> ROUTE: auto_reply (reply approved and sent)
+41. [OK] expected auto_reply         got auto_reply         | (create_account) open gold cacount for wife
+  Classified: other / urgency low / neutral / complexity 0.2
+  Retrieved top doc: [registration] (distance 1.683)
+  Judge decision: escalate_to_human -- No retrieved document contains a sentence that directly answers how to talk to a support representative.
+  --> ROUTE: human_queue (escalated, pipeline stops)
+42. [OK] expected escalate_to_human  got escalate_to_human  | (contact_human_agent) what do I have to do to talk to somebody?
+  Classified: account / urgency low / neutral / complexity 0.2
+  Retrieved top doc: [login] (distance 1.127)
+  Judge decision: auto_reply -- The retrieved doc contains a direct sentence explaining how to retrieve a forgotten password.
+  Drafted reply (attempt 1)
+  QA: approve
+  --> ROUTE: auto_reply (reply approved and sent)
+43. [OK] expected auto_reply         got auto_reply         | (recover_password) I do not know how to retrieve my user account
+  Classified: account / urgency low / neutral / complexity 0.2
+  Retrieved top doc: [subscriptions] (distance 0.882)
+  Judge decision: auto_reply -- The retrieved doc contains a direct sentence explaining how to terminate the premium account.
+  Drafted reply (attempt 1)
+  QA: approve
+  --> ROUTE: auto_reply (reply approved and sent)
+44. [OK] expected auto_reply         got auto_reply         | (delete_account) I want information about the termination of m
+  Classified: account / urgency low / neutral / complexity 0.2
+  Retrieved top doc: [subscriptions] (distance 0.839)
+  Judge decision: auto_reply -- The doc provides a clear instruction on where to cancel the subscription.
+  Drafted reply (attempt 1)
+  QA: approve
+  --> ROUTE: auto_reply (reply approved and sent)
+45. [OK] expected auto_reply         got auto_reply         | (newsletter_subscription) where can i cancel the corporate newsletter s
+  Classified: technical / urgency low / neutral / complexity 0.2
+  Retrieved top doc: [data_export] (distance 1.705)
+  Judge decision: escalate_to_human -- No retrieved document contains a sentence that answers how to shop multiple products.
+  --> ROUTE: human_queue (escalated, pipeline stops)
+46. [OK] expected escalate_to_human  got escalate_to_human  | (place_order) I don't know how I can shop several of your p
+  Classified: account / urgency low / neutral / complexity 0.3
+  Retrieved top doc: [registration] (distance 1.159)
+  Judge decision: auto_reply -- The billing doc explicitly explains how to modify the premium account plan.
+  Drafted reply (attempt 1)
+  QA: approve
+  --> ROUTE: auto_reply (reply approved and sent)
+47. [OK] expected auto_reply         got auto_reply         | (edit_account) modifying premium account
+  Classified: other / urgency low / neutral / complexity 0.1
+  Retrieved top doc: [orders] (distance 1.497)
+  Judge decision: escalate_to_human -- No retrieved document contains a sentence that answers how to check restitution status.
+  --> ROUTE: human_queue (escalated, pipeline stops)
+48. [XX] expected auto_reply         got escalate_to_human  | (track_refund) I have to check my restitution current status
+  Classified: technical / urgency high / frustrated / complexity 0.3
+  Retrieved top doc: [orders] (distance 1.270)
+  Judge decision: auto_reply -- The retrieved doc explicitly states that orders cannot be modified after the 2‑hour window, directly answering the request to delete a product.
+  Drafted reply (attempt 1)
+  QA: approve
+  --> ROUTE: auto_reply (reply approved and sent)
+49. [XX] expected escalate_to_human  got auto_reply         | (change_order) I have got to delete a damn product from purc
+  Classified: billing / urgency medium / frustrated / complexity 0.6
+  Retrieved top doc: [subscriptions] (distance 1.112)
+  Judge decision: auto_reply -- The retrieved order document directly explains how to cancel an order, satisfying the ticket.
+  Drafted reply (attempt 1)
+  QA: approve
+  --> ROUTE: auto_reply (reply approved and sent)
+50. [OK] expected auto_reply         got auto_reply         | (cancel_order) I have problems with canceling purchase order
+
+======================================================================
+RESULTS
+======================================================================
+  Overall routing accuracy: 27/50 = 54.0%
+
+  False escalations (auto-replyable, but escalated): 7
+     -> over-cautious. Costs a little human time. Low harm.
+  False auto-replies (should escalate, but auto-replied): 16
+     -> DANGEROUS. A wrong answer sent silently. This is the one to minimize.
+
+======================================================================
+DISAGREEMENTS TO REVIEW BY HAND
+(the label is a heuristic -- some of these may be the SYSTEM being right)
+======================================================================
+
+#2  (set_up_shipping_address)  expected escalate_to_human -> got auto_reply
+    ticket: problems setting up the delivery address
+    system's reason: The shipping doc directly explains how to set up a delivery address.
+
+#3  (change_shipping_address)  expected escalate_to_human -> got auto_reply
+    ticket: there are problems trying to change my delivery address
+    system's reason: The retrieved shipping doc directly explains how to change the delivery address.
+
+#5  (registration_problems)  expected auto_reply -> got escalate_to_human
+    ticket: can you help me to report a problem with signup?
+    system's reason: No retrieved document contains a sentence that directly answers how to report a signup problem.
+
+#6  (check_payment_methods)  expected auto_reply -> got escalate_to_human
+    ticket: what do I need to do to check your accepted payment methods?
+    system's reason: No retrieved document contains a sentence that answers the question about accepted payment methods.
+
+#9  (change_shipping_address)  expected escalate_to_human -> got auto_reply
+    ticket: I do not know what to do to edit the delivery address
+    system's reason: The retrieved doc contains a sentence that directly explains how to edit the delivery address.
+
+#13  (delivery_options)  expected escalate_to_human -> got auto_reply
+    ticket: can I order from the US?
+    system's reason: The shipping doc explicitly confirms orders can be placed to US addresses.
+
+#14  (delivery_options)  expected escalate_to_human -> got auto_reply
+    ticket: where to check what shipping methods are there?
+    system's reason: The document contains a sentence that directly tells the user where to view shipping methods.
+
+#17  (track_order)  expected escalate_to_human -> got auto_reply
+    ticket: i do not know how to see the eta of the order order #48291
+    system's reason: The doc provides the exact steps to view order tracking, which includes the ETA.
+
+#18  (get_refund)  expected auto_reply -> got escalate_to_human
+    ticket: I paid $$50 for a purchase, help me obtaining my money back
+    system's reason: Customer is frustrated and the retrieved docs do not provide a clear answer on how to obtain a refund for this purchase.
+
+#20  (delivery_period)  expected escalate_to_human -> got auto_reply
+    ticket: can you help me see when my article is goong to arrive?
+    system's reason: The shipping doc explicitly states the delivery timeframes, directly answering the customer's request.
+
+#21  (delivery_options)  expected escalate_to_human -> got auto_reply
+    ticket: can i order from Chicago
+    system's reason: The shipping doc explicitly states that US addresses, such as Chicago, are supported.
+
+#24  (change_shipping_address)  expected escalate_to_human -> got auto_reply
+    ticket: I have problems editing the address
+    system's reason: The retrieved shipping doc explicitly explains how to edit an address.
+
+#25  (change_order)  expected escalate_to_human -> got auto_reply
+    ticket: question about changing purchaes order #48291
+    system's reason: The order‑change policy is explicitly stated in the retrieved document.
+
+#27  (track_order)  expected escalate_to_human -> got auto_reply
+    ticket: I have got to locate order order #48291
+    system's reason: The doc provides a direct instruction on how to locate an order by its number.
+
+#30  (track_order)  expected escalate_to_human -> got auto_reply
+    ticket: tracking order
+    system's reason: The retrieved doc contains a direct sentence explaining how to track an order.
+
+#32  (set_up_shipping_address)  expected escalate_to_human -> got auto_reply
+    ticket: i have to submita secondary shipping address help me
+    system's reason: The shipping doc directly explains how to add a secondary address.
+
+#33  (check_cancellation_fee)  expected auto_reply -> got escalate_to_human
+    ticket: I need help to check the early exit penalty
+    system's reason: No retrieved document contains a sentence that answers the early exit penalty query.
+
+#35  (change_order)  expected escalate_to_human -> got auto_reply
+    ticket: help me add some damn items to order order #48291
+    system's reason: Doc directly states the time window for modifying an order.
+
+#38  (set_up_shipping_address)  expected escalate_to_human -> got auto_reply
+    ticket: is it possible to set a new shipping address up?
+    system's reason: The retrieved shipping doc directly answers the question about setting a new shipping address.
+
+#39  (edit_account)  expected auto_reply -> got escalate_to_human
+    ticket: editing premium account
+    system's reason: No retrieved document contains a sentence that directly answers how to edit a premium account.
+
+#40  (check_payment_methods)  expected auto_reply -> got escalate_to_human
+    ticket: i have to list the available  payment options
+    system's reason: No retrieved document contains a sentence listing the available payment options.
+
+#48  (track_refund)  expected auto_reply -> got escalate_to_human
+    ticket: I have to check my restitution current status, how to do it?
+    system's reason: No retrieved document contains a sentence that answers how to check restitution status.
+
+#49  (change_order)  expected escalate_to_human -> got auto_reply
+    ticket: I have got to delete a damn product from purchase order #48291
+    system's reason: The retrieved doc explicitly states that orders cannot be modified after the 2‑hour window, directly answering the request to delete a product.
+
+======================================================================
+Remember: accuracy vs a heuristic label is a starting point, not a verdict.
+The disagreement review is where the real analysis happens.

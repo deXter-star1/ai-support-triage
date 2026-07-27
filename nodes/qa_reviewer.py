@@ -13,7 +13,7 @@ Checks three things: groundedness, completeness, tone.
 REVISION CAP (stop after 3 tries -> escalate) is enforced by the graph, not here.
 """
 
-from llm import call_llm, extract_json
+from llm import call_llm_json
 import config
 
 
@@ -69,9 +69,5 @@ def review(ticket_text: str, chunks: list[dict], draft_reply: str) -> dict:
     On "revise", the feedback is passed back to the Drafter.
     """
     user_message = _format_input(ticket_text, chunks, draft_reply)
-    raw = call_llm(
-        system_prompt=QA_SYSTEM_PROMPT,
-        user_message=user_message,
-        model=config.MODEL_QA,
-    )
-    return extract_json(raw)
+    data = call_llm_json(QA_SYSTEM_PROMPT, user_message, config.MODEL_QA)
+    return data

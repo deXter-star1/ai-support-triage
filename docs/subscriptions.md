@@ -7,3 +7,6 @@ current billing period.
 Cancelling does not delete your data. Your account is retained for 90 days after
 cancellation, during which you can reactivate and keep all your data. After 90
 days, data is permanently deleted.
+
+To pause instead of cancel, use the "Pause subscription" option, which suspends
+billing for up to 3 months while preserving your account.

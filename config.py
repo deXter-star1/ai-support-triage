@@ -5,8 +5,17 @@ so you never hunt through the codebase to swap a model or a constant.
 
 import os
 
-# Your Groq API key is read from the environment, never hardcoded.
-# On your machine:  export GROQ_API_KEY="gsk_..."
+from dotenv import load_dotenv
+
+# Load variables from a local .env file into the environment.
+# This runs once, when config is first imported. After this, os.environ.get
+# sees anything you put in .env -- so you set your key ONCE in that file
+# instead of re-typing `export` in every new terminal.
+load_dotenv()
+
+# Your Groq API key. Now read from .env (which is git-ignored and never
+# committed). If you prefer, a real `export GROQ_API_KEY=...` still works too --
+# load_dotenv does not overwrite a variable that's already set.
 GROQ_API_KEY = os.environ.get("GROQ_API_KEY")
 
 # Which model each node uses.

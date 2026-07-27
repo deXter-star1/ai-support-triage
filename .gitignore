@@ -1,6 +1,22 @@
+# Secrets -- never commit the real key file
 .env
+
+# Python virtual environment (disposable, rebuilt per machine)
 venv/
+
+# Python bytecode cache
 __pycache__/
 *.pyc
+
+# ChromaDB local vector store (generated data, not source)
 chroma_db/
+
+# OS cruft
 .DS_Store
+
+# raw dataset (download separately from Hugging Face)
+traigedataset.csv
+
+# eval run logs
+eval_after.txt
+eval_final.txt

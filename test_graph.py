@@ -1,3 +1,16 @@
+"""
+Run whole tickets through the ENTIRE graph, end to end.
+
+Three tickets chosen to drive DIFFERENT paths through the system, so you see the
+branch and the loop actually happen:
+
+  1. Simple, covered, calm      -> auto_reply path (draft -> QA approve -> send)
+  2. Angry + data loss + legal  -> escalate path (Judge stops it before drafting)
+  3. Your own ticket (optional) -> whatever path it earns
+
+    python test_graph.py
+"""
+
 from graph import run
 
 TICKETS = [
@@ -10,6 +23,8 @@ TICKETS = [
 def main():
     for ticket in TICKETS:
         result = run(ticket)
+
+        # Print the final outcome cleanly after the step-by-step trace.
         print("\n  " + "-" * 60)
         print(f"  FINAL ROUTE: {result.route}")
         if result.route == "auto_reply":
